@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Choose Account Type{% endblock %}
+{% block content %}
+<div class="text-center py-5">
+  <h1 class="mb-4" style="color:#0b6b3a;">Welcome to PetSitter</h1>
+  <p class="lead">Choose your role:</p>
+
+  <div class="row justify-content-center mt-4">
+    <div class="col-10 col-md-4">
+      <div class="card shadow-sm">
+        <div class="card-body text-center">
+          <h5 class="card-title">Owner</h5>
+          <p class="card-text">I want to post my pet so someone can take care of it.</p>
+          <a href="/register?role=owner" class="btn btn-success">Register as Owner</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-10 col-md-4 mt-3 mt-md-0">
+      <div class="card shadow-sm">
+        <div class="card-body text-center">
+          <h5 class="card-title">Sitter</h5>
+          <p class="card-text">I want to look after pets and earn a small fee.</p>
+          <a href="/register?role=sitter" class="btn btn-dark text-white">Register as Sitter</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="mt-4">Already registered? <a href="/login">Login</a>.</p>
+</div>
+{% endblock %}

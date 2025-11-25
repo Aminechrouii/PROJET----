@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-md-6">
+    <div class="card p-4 shadow-sm">
+      <h4 class="mb-3" style="color:#0b6b3a;">Login</h4>
+      <form method="post" action="/login">
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input class="form-control" name="email" type="email" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          <input class="form-control" name="password" type="password" required>
+        </div>
+        
+        <div class="d-grid">
+          <button class="btn btn-success">Login</button>
+        </div>
+      </form>
+
+      <div class="text-center mt-3">
+        <a href="/forgot-password" class="text-decoration-none">Forgot password?</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

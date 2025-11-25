@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-md-8 col-lg-6">
+    <div class="card p-4 shadow-sm">
+      <h3 class="mb-3" style="color:#0b6b3a;">Create an account</h3>
+      <form method="post" action="/register">
+        <input type="hidden" name="role" value="{{ request.args.get('role','') }}">
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">First name</label>
+            <input class="form-control" name="first_name" required>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Last name</label>
+            <input class="form-control" name="last_name" required>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">National ID (CIN)</label>
+          <input class="form-control" name="cin" required>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">City</label>
+            <input class="form-control" name="city" required>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Nationality</label>
+            <input class="form-control" name="nationality" required>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Address</label>
+          <input class="form-control" name="address" required>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Phone</label>
+            <input class="form-control" name="phone" required>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Email</label>
+            <input class="form-control" name="email" type="email" required>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Password</label>
+            <input class="form-control" name="password" type="password" required>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Confirm password</label>
+            <input class="form-control" name="confirm_password" type="password" required>
+          </div>
+        </div>
+
+        <div class="d-grid">
+          <button class="btn btn-success">Register</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

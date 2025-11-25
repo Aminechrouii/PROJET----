@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Nouvelle annonce{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card p-4 shadow-sm">
+      <h4 class="mb-3" style="color:#0b6b3a;">Créer une annonce</h4>
+      <form method="post" action="/post/create" enctype="multipart/form-data">
+        <div class="mb-3">
+          <label class="form-label">Titre</label>
+          <input class="form-control" name="title" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Photo de l'animal</label>
+          <input class="form-control" name="image" type="file" accept="image/*">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Description</label>
+          <textarea class="form-control" name="description" rows="4" required></textarea>
+        </div>
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Type d'animal</label>
+            <input class="form-control" name="pet_type" required>
+          </div>
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Durée (jours)</label>
+            <input class="form-control" name="duration" type="number" min="1" required>
+          </div>
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Prix (MAD)</label>
+            <input class="form-control" name="price" type="number" min="0" required>
+          </div>
+        </div>
+        <div class="d-grid">
+          <button class="btn btn-success">Publier l'annonce</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
