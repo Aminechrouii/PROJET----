@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Pet Posts{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 style="color:#0b6b3a;">Available Posts</h3>
+  {% if user_role == 'owner' %}
+    <a href="/add-post" class="btn btn-success">Add a post</a>
+  {% endif %}
+</div>
+
+<div class="row">
+  {% for post in posts %}
+  <div class="col-md-6 mb-3">
+    <div class="card shadow-sm">
+      {% if post.image_url %}
+        <img src="{{ post.image_url }}" class="card-img-top" alt="Image">
+      {% endif %}
+      <div class="card-body">
+        <h5 class="card-title">{{ post.title or post.animal_type }}</h5>
+        <p class="card-text">{{ post.description }}</p>
+        <p class="mb-1"><strong>Type:</strong> {{ post.animal_type }}</p>
+        <p class="mb-1"><strong>Duration:</strong> {{ post.duration }} days</p>
+        <p class="mb-1"><strong>Price:</strong> {{ post.price }} MAD</p>
+
+        <div class="d-flex justify-content-between">
+          <small class="text-muted">Posted: {{ post.created_at }}</small>
+          {% if user_role == 'sitter' %}
+            <a href="/contact/{{ post.id }}" class="btn btn-dark btn-sm">Contact Owner</a>
+          {% else %}
+            <a href="/post/{{ post.id }}" class="btn btn-outline-dark btn-sm">View</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <p>No posts yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}
