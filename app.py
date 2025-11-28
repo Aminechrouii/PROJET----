@@ -1,36 +1,38 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, request, redirect, url_for
 
 
-# 1. Initialize the Flask application instance
-app = Flask(__name__) 
+# Initialize the Flask application instance
+app = Flask(__name__,template_folder='TEMPLATES') 
 
-# 2. Define the main route (http://127.0.0.1:5000/)
+# Define the main route (http://localhost:5000/)
 @app.route('/') 
 def home():
     # This string is what the user's browser will display
-    return "Hello World! This is the homepage."
+    return render_template("index.html")
 
-# 3. Define a second route (http://127.0.0.1:5000/test)
-@app.route('/test')
-def test_page():
-    # Use print() to see where the server output goes (your terminal)
-    print("--- Test page visited! ---") 
-    return "This is a simple test route."
+@app.route('/register', methods=['GET', 'POST'])
+def register_handler():
+    # 1. GET Request (User clicking link from homepage)
+    if request.method == 'GET':
+        role = request.args.get('role')
 
-@app.route('/data-test')
-def data_test_route():
-    # 1. Define simple Python data (simulating data from your DAO)
-    message_text = "Data successfully passed from Flask!"
-    task_list = ["Setup database connection", "Design user profile page", "Implement login logic"]
+        if role in ('owner', 'sitter'):
+            # Render the registration form (register.html works for both roles)
+            return render_template('register.html', title=f'Register as {role.title()}')
+        else:
+            # If no role is specified, send them back to the homepage
+            return redirect(url_for('home'))
+
+    # 2. POST Request (User submitting the form)
+    elif request.method == 'POST':
+        # Your backend colleagues will handle this:
+        # 1. Gather all form data from request.form
+        # 2. Validate passwords, hash them, and save to DB/JSON
+        # 3. Redirect to login page or profile page
+        print("Registration form submitted! Data needs to be saved by the backend team.")
+        return redirect(url_for('home')) # Redirect placeholder
     
-    # 2. Use render_template to locate the file and pass the variables
-    # The names here (message, tasks) must match the names used in the HTML!
-    return render_template(
-        'test_vars.html', 
-        message=message_text,
-        tasks=task_list
-    )
-# 4. Initiate the Server
+
 if __name__ == '__main__':
-    # Starts the server on http://127.0.0.1:5000/
+    # Starts the server on http://localhost:5000/
     app.run(debug=True)
