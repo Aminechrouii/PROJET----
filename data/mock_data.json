@@ -1,0 +1,44 @@
+{
+    "users":[
+        {
+            "id":67,
+            "username": "simo",
+            "email":"simxxx@gmail.com",
+            "is_caretaker": false,
+            "location": "hay_el_fath"
+            
+        },
+
+        {
+            "id":69,
+            "username": "omar",
+            "email": "omarxxx@gmail.com",
+            "is_caretaker": true,
+            "location": "agdal"
+        }
+    ],
+
+    "requests":[
+        {
+            "id":1067,
+            "name": "Dog walking Saturday mornings",
+            "pet_name": "cerberus",
+            "pet_type": "dog",
+            "owner_id": 67,
+            "price": 100,
+            "status": "open"
+        },
+
+        {
+            "id":1069,
+            "name": "Open to taking care of your dog",
+            "description": "im a professional dog sitter, i can take care of your dog during weekends",
+            "owner_id":69,
+            "price":150,
+            "status":"open",
+            "pet_name": null,   
+            "pet_type": null    
+        }
+
+    ]
+}
